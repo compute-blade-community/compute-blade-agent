@@ -6,7 +6,7 @@ golangci-lint = "2.15.0"
 goreleaser = "2.20.3"
 protoc-gen-go = "1.31.0"
 protoc-gen-go-grpc = "1.3.0"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 tinygo = "0.45.0"
 
 # Tasks. CI runs exactly these, so `mise run <task>` locally does what the pipeline does.
