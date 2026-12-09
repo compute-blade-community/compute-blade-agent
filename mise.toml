@@ -1,7 +1,7 @@
 [tools]
 actionlint = "1.7.12"
 buf = "1.76.0"
-go = "1.27.4"
+go = "1.27.5"
 golangci-lint = "2.15.0"
 goreleaser = "2.20.5"
 protoc-gen-go = "1.31.0"
