@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.11.6](https://github.com/compute-blade-community/compute-blade-agent/compare/v0.11.5...v0.11.6) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update go modules ([#265](https://github.com/compute-blade-community/compute-blade-agent/issues/265)) ([4796b4e](https://github.com/compute-blade-community/compute-blade-agent/commit/4796b4e4eb803448010a24c2aeb51bf7fc6977ea))
+* **deps:** update module golang.org/x/sys to v0.50.0 ([#239](https://github.com/compute-blade-community/compute-blade-agent/issues/239)) ([3cf33ed](https://github.com/compute-blade-community/compute-blade-agent/commit/3cf33ed886e93e08f17ec3afb134c48dc3e82cff))
+* **deps:** update module google.golang.org/grpc to v1.86.0 ([#270](https://github.com/compute-blade-community/compute-blade-agent/issues/270)) ([e5f0d12](https://github.com/compute-blade-community/compute-blade-agent/commit/e5f0d128cb4c1078d1010864aa56ad194b5b9aa8))
+
 ## [0.11.5](https://github.com/compute-blade-community/compute-blade-agent/compare/v0.11.4...v0.11.5) (2026-11-19)
 
 
