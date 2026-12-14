@@ -8,6 +8,7 @@ import (
 
 	"machine"
 
+	"github.com/compute-blade-community/compute-blade-agent/internal/fanunit"
 	"github.com/compute-blade-community/compute-blade-agent/pkg/events"
 	"github.com/compute-blade-community/compute-blade-agent/pkg/hal/led"
 	"github.com/compute-blade-community/compute-blade-agent/pkg/smartfanunit"
@@ -34,11 +35,9 @@ type Controller struct {
 	LeftUART  drivers.UART
 	RightUART drivers.UART
 
-	eb               events.EventBus
-	leftLed          led.Color
-	rightLed         led.Color
-	leftReqFanSpeed  uint8
-	rightReqFanSpeed uint8
+	eb       events.EventBus
+	leftLed  led.Color
+	rightLed led.Color
 
 	buttonPressed int
 }
@@ -61,7 +60,7 @@ func (c *Controller) Run(parentCtx context.Context) error {
 	// Fan speed update events
 	println("[+] Starting fan update loop")
 	group.Go(func() error {
-		return c.updateFanSpeed(ctx)
+		return fanunit.UpdateFanSpeed(ctx, c.eb, leftBladeTopicIn, rightBladeTopicIn, c.FanController.SetFanPercent)
 	})
 
 	// Metric reporting events
@@ -196,36 +195,6 @@ func (c *Controller) metricReporter(ctx context.Context) error {
 		c.eb.Publish(rightBladeTopicOut, airFlowTempRight.Packet())
 		c.eb.Publish(leftBladeTopicOut, fanRpm.Packet())
 		c.eb.Publish(rightBladeTopicOut, fanRpm.Packet())
-	}
-}
-
-func (c *Controller) updateFanSpeed(ctx context.Context) error {
-	var pkt smartfanunit.SetFanSpeedPercentPacket
-
-	subLeft := c.eb.Subscribe(leftBladeTopicIn, 1, events.MatchAll)
-	defer subLeft.Unsubscribe()
-	subRight := c.eb.Subscribe(rightBladeTopicIn, 1, events.MatchAll)
-	defer subRight.Unsubscribe()
-
-	for {
-		// Update LED color depending on blade
-		select {
-		case msg := <-subLeft.C():
-			pkt.FromPacket(msg.(proto.Packet))
-			c.leftReqFanSpeed = pkt.Percent
-		case msg := <-subRight.C():
-			pkt.FromPacket(msg.(proto.Packet))
-			c.rightReqFanSpeed = pkt.Percent
-		case <-ctx.Done():
-			return nil
-		}
-
-		// Update fan speed with the max requested speed
-		if c.leftReqFanSpeed > c.rightReqFanSpeed {
-			c.FanController.SetFanPercent(c.leftReqFanSpeed)
-		} else {
-			c.FanController.SetFanPercent(c.rightReqFanSpeed)
-		}
 	}
 }
 

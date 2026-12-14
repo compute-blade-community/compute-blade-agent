@@ -64,7 +64,7 @@ fi
 
 [tasks."build:fanunit"]
 description = "Build the smart fan unit firmware (fanunit.uf2)"
-sources = ["go.mod", "go.sum", "cmd/fanunit/**/*.go", "pkg/**/*.go"]
+sources = ["go.mod", "go.sum", "cmd/fanunit/**/*.go", "internal/fanunit/**/*.go", "pkg/**/*.go"]
 outputs = ["fanunit.uf2"]
 run = "tinygo build -target=pico -o fanunit.uf2 ./cmd/fanunit/"
 
