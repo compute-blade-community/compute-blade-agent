@@ -17,7 +17,7 @@ runs:
     - name: Install mise and the pinned tools
       uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5
       with:
-        version: 2026.12.18
+        version: 2026.12.19
         cache: true
 
     - name: Locate the Go caches
