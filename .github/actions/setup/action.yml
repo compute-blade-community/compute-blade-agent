@@ -15,7 +15,7 @@ runs:
   steps:
     # Installs and caches mise and every tool in mise.toml; the cache key covers mise.toml
     - name: Install mise and the pinned tools
-      uses: jdx/mise-action@186c1e6956aee58542de6e7351b962c1cfdb5f59 # v5
+      uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5
       with:
         version: 2026.12.23
         cache: true
